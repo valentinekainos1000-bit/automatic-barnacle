@@ -1,0 +1,17 @@
+# Python packages needed for the app
+# Copy this exactly and install with: pip install -r requirements.txt
+
+# Database
+sqlite3  # Already included with Python
+
+# Data handling
+pandas==2.1.4
+
+# For future stages (GUI)
+# customtkinter==5.2.0
+# matplotlib==3.8.2 
+
+
+# Stage 3 adds matplotlib for graphs
+pandas==2.1.4
+matplotlib==3.8.2  # NEW for graphs
