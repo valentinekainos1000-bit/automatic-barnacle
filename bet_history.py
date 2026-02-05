@@ -399,11 +399,11 @@ class BetHistoryFrame(ctk.CTkFrame):
                 tags=tags
             )
         
-        # Configure tag colors
-        self.tree.tag_configure('win', background='#00B05020', foreground=PremiumTheme.COLORS['win'])
-        self.tree.tag_configure('loss', background='#FF4C4C20', foreground=PremiumTheme.COLORS['loss'])
-        self.tree.tag_configure('pending', background='#FFD70020', foreground=PremiumTheme.COLORS['void'])
-        self.tree.tag_configure('void', background='#80808020', foreground=PremiumTheme.COLORS['text_secondary'])
+                # Configure tag colors - FIXED: Removed alpha channel (20) from colors
+        self.tree.tag_configure('win', background='#00B050', foreground=PremiumTheme.COLORS['win'])
+        self.tree.tag_configure('loss', background='#FF4C4C', foreground=PremiumTheme.COLORS['loss'])
+        self.tree.tag_configure('pending', background='#FFD700', foreground=PremiumTheme.COLORS['void'])
+        self.tree.tag_configure('void', background='#808080', foreground=PremiumTheme.COLORS['text_secondary'])
     
     def update_summary(self):
         """Update summary statistics."""

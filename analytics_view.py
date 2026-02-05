@@ -172,7 +172,7 @@ class AnalyticsViewFrame(ctk.CTkFrame):
         )
         view_menu.pack(side="left")
     
-    def create_main_area(self):
+        def create_main_area(self):
         """Create main area with tabs for different analytics."""
         # Create notebook (tabs)
         self.notebook = ctk.CTkTabview(
@@ -192,13 +192,16 @@ class AnalyticsViewFrame(ctk.CTkFrame):
         self.notebook.add("Trends")
         self.notebook.add("Psychology")
         
+        # Store tab names for reference
+        self.tab_names = ["Overview", "Performance", "Risk Analysis", "Trends", "Psychology"]
+        
         # Configure all tabs to expand
-        for tab_name in ["Overview", "Performance", "Risk Analysis", "Trends", "Psychology"]:
+        for tab_name in self.tab_names:
             self.notebook.tab(tab_name).grid_columnconfigure(0, weight=1)
             self.notebook.tab(tab_name).grid_rowconfigure(0, weight=1)
         
         # Placeholder content (will be filled by load_analytics)
-        for tab_name in self.notebook._tab_names:
+        for tab_name in self.tab_names:
             placeholder = ctk.CTkLabel(
                 self.notebook.tab(tab_name),
                 text="Loading analytics...",
@@ -283,11 +286,11 @@ class AnalyticsViewFrame(ctk.CTkFrame):
             print(f"❌ Error loading analytics: {e}")
             self.show_error(str(e))
     
-    def show_insufficient_data(self):
+        def show_insufficient_data(self):
         """Show message when insufficient data is available."""
         message = "📊 Need more data!\n\nPlace at least 10 bets to see detailed analytics."
         
-        for tab_name in self.notebook._tab_names:
+        for tab_name in self.tab_names:  # Changed from self.notebook._tab_names
             # Clear tab
             for widget in self.notebook.tab(tab_name).winfo_children():
                 widget.destroy()
@@ -302,9 +305,9 @@ class AnalyticsViewFrame(ctk.CTkFrame):
             )
             label.pack(expand=True)
     
-    def show_error(self, error_msg):
+        def show_error(self, error_msg):
         """Show error message."""
-        for tab_name in self.notebook._tab_names:
+        for tab_name in self.tab_names:  # Changed from self.notebook._tab_names
             # Clear tab
             for widget in self.notebook.tab(tab_name).winfo_children():
                 widget.destroy()
