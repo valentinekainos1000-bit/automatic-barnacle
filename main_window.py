@@ -109,7 +109,7 @@ class MainWindow(ctk.CTk):
             logo_frame,
             text="🏆 BETTING TRACKER PRO",
             font=PremiumTheme.FONTS['heading'],
-            text_color=PremiumTheme.COLORS['primary']
+            text_color=PremiumTheme.COLORS['text_primary']
         )
         app_logo.pack()
         
@@ -385,8 +385,8 @@ class MainWindow(ctk.CTk):
             width=120,
             height=35,
             font=PremiumTheme.FONTS['body'],
-            fg_color=PremiumTheme.COLORS['primary'],
-            hover_color=PremiumTheme.COLORS['secondary']
+            fg_color=PremiumTheme.COLORS['button_primary'],
+            hover_color=PremiumTheme.COLORS['button_hover']
         )
         quick_bet.pack(side="left", padx=5)
         
@@ -426,17 +426,18 @@ class MainWindow(ctk.CTk):
             db=self.db
         )
         
-        # Bankroll frame
+        # Bankroll frame - FIXED: Added db parameter
         self.frames['bankroll'] = BankrollManagementFrame(
             self.content_area,
+            db=self.db,
             bankroll_manager=self.bankroll_manager
         )
         
-        # Analytics frame
+        # Analytics frame - FIXED: Corrected parameters
         self.frames['analytics'] = AnalyticsViewFrame(
             self.content_area,
-            analytics=self.analytics,
-            bankroll_manager=self.bankroll_manager
+            db=self.db,
+            analytics=self.analytics
         )
         
         # Settings frame (placeholder)
@@ -463,7 +464,7 @@ class MainWindow(ctk.CTk):
         if button_text in self.nav_buttons:
             self.active_nav_button = self.nav_buttons[button_text]
             self.active_nav_button.configure(
-                fg_color=PremiumTheme.COLORS['primary'],
+                fg_color=PremiumTheme.COLORS['button_primary'],
                 text_color=PremiumTheme.COLORS['text_primary']
             )
     
@@ -593,13 +594,3 @@ class MainWindow(ctk.CTk):
         
         # Exit application
         sys.exit(0)
-
-
-def main():
-    """Launch the GUI application."""
-    app = MainWindow()
-    app.mainloop()
-
-
-if __name__ == "__main__":
-    main()

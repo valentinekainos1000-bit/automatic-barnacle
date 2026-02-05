@@ -111,6 +111,21 @@ class Database:
         except sqlite3.Error as e:
             print(f"❌ Error creating daily_logs table: {e}")
         
+        try:
+            # Table 5: bankroll - NEW FIX (Missing Table)
+            self.cursor.execute('''
+                CREATE TABLE IF NOT EXISTS bankroll (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    starting_balance REAL NOT NULL DEFAULT 1000.0,
+                    current_balance REAL NOT NULL DEFAULT 1000.0,
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+                )
+            ''')
+            print("✅ bankroll table: Ready")
+            
+        except sqlite3.Error as e:
+            print(f"❌ Error creating bankroll table: {e}")
+        
         # Insert default settings if they don't exist
         try:
             self.cursor.execute('''
